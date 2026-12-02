@@ -1,0 +1,54 @@
+<template>
+  <lightning-card title="Token Actions" icon-name="standard:task2">
+    <!-- Create Token Form -->
+    <div class="slds-p-around_medium">
+      <h3 class="slds-text-heading_small slds-m-bottom_small">Create Token</h3>
+      <lightning-input
+        label="Token Value"
+        type="text"
+        value={tokenValue}
+        onchange={handleValueChange}
+        required
+        class="slds-m-bottom_small"
+      >
+      </lightning-input>
+      <lightning-input
+        label="Expiry Date"
+        type="datetime-local"
+        value={expiryDate}
+        onchange={handleExpiryChange}
+        class="slds-m-bottom_small"
+      >
+      </lightning-input>
+      <lightning-button
+        label="Create Token"
+        variant="brand"
+        onclick={handleCreateToken}
+        disabled={isCreating}
+      >
+      </lightning-button>
+    </div>
+
+    <!-- Revoke Token Section -->
+    <template if:true={tokenId}>
+      <div class="slds-p-around_medium slds-border_top">
+        <h3 class="slds-text-heading_small slds-m-bottom_small">
+          Revoke Token
+        </h3>
+        <lightning-button
+          label="Revoke This Token"
+          variant="destructive"
+          onclick={handleRevokeToken}
+          disabled={isRevoking}
+        >
+        </lightning-button>
+      </div>
+    </template>
+
+    <!-- Assistive status region: announces in-progress state to screen readers -->
+    <p aria-live="polite" class="slds-assistive-text">
+      <template if:true={isCreating}>Creating token, please wait.</template>
+      <template if:true={isRevoking}>Revoking token, please wait.</template>
+    </p>
+  </lightning-card>
+</template>
