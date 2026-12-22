@@ -47,7 +47,8 @@ private class CarObjectTest {
      */
     @isTest
     static void testCarNameFieldFLS() {
-        Schema.SObjectField nameField = Schema.SObjectType.Car__c.fields.Name;
+        Map<String, Schema.SObjectField> fieldMap = Schema.SObjectType.Car__c.fields.getMap();
+        Schema.SObjectField nameField = fieldMap.get('Name');
         System.assertNotEquals(null, nameField, 'Car__c.Name field should exist');
 
         Schema.DescribeFieldResult dfr = nameField.getDescribe();
